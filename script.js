@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initActiveSectionHighlight();
   initScrollReveal();
   initProjectFilters();
+  initGalleryLightbox();
+  initContactForm();
   initCopyEmail();
   initCvDownload();
   initDynamicYear();
@@ -268,6 +270,107 @@ function initCvDownload() {
 
   downloadButtons.forEach((btn) => {
     btn.addEventListener('click', handleDownload);
+  });
+}
+
+/**
+ * Certificates & Gallery Lightbox Modal
+ */
+function initGalleryLightbox() {
+  const modal = document.getElementById('lightbox-modal');
+  const modalImg = document.getElementById('lightbox-image');
+  const modalBadge = document.getElementById('lightbox-badge');
+  const modalCaption = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+  const triggers = document.querySelectorAll('[data-lightbox-src]');
+  const closeTargets = document.querySelectorAll('[data-lightbox-close]');
+
+  if (!modal || !modalImg || !modalCaption || !triggers.length) return;
+
+  let lastFocusedEl = null;
+
+  const openModal = (trigger) => {
+    const src = trigger.getAttribute('data-lightbox-src');
+    const title = trigger.getAttribute('data-lightbox-title') || '';
+    const badge = trigger.getAttribute('data-lightbox-badge') || '';
+
+    lastFocusedEl = trigger;
+    modalImg.src = src;
+    modalImg.alt = title;
+    modalCaption.textContent = title;
+    if (modalBadge) {
+      modalBadge.textContent = badge;
+      modalBadge.style.display = badge ? 'inline-block' : 'none';
+    }
+
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  };
+
+  const closeModal = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    modalImg.src = '';
+    document.body.style.overflow = '';
+    if (lastFocusedEl) {
+      lastFocusedEl.focus();
+      lastFocusedEl = null;
+    }
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => openModal(trigger));
+  });
+
+  closeTargets.forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !modal.hidden) {
+      closeModal();
+    }
+  });
+}
+
+/**
+ * Contact Form Submission via Web3Forms API
+ */
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('contact-submit-btn');
+
+  if (!form || !submitBtn) return;
+
+  const defaultBtnHtml = submitBtn.innerHTML;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>';
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        showToast('Message sent successfully! I will reply soon.');
+        form.reset();
+      } else {
+        showToast(result.message || 'Failed to send message. Please try again.');
+      }
+    } catch {
+      showToast('Network error. Please email me directly instead.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = defaultBtnHtml;
+    }
   });
 }
 
