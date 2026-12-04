@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initProjectFilters();
   initCopyEmail();
+  initCvDownload();
   initDynamicYear();
 });
 
@@ -169,26 +170,30 @@ function initProjectFilters() {
   });
 }
 
+let toastTimeoutId;
+
+/**
+ * Display a brief toast notification
+ */
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toast-message');
+  if (!toast || !toastMessage) return;
+
+  toastMessage.textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimeoutId);
+  toastTimeoutId = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2800);
+}
+
 /**
  * One-Click Copy Email with Toast Notification
  */
 function initCopyEmail() {
   const copyBtn = document.getElementById('copy-email-btn');
-  const toast = document.getElementById('toast');
-  const toastMessage = document.getElementById('toast-message');
-
-  if (!copyBtn || !toast || !toastMessage) return;
-
-  let toastTimeout;
-
-  const showToast = (message) => {
-    toastMessage.textContent = message;
-    toast.classList.add('show');
-    clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      toast.classList.remove('show');
-    }, 2800);
-  };
+  if (!copyBtn) return;
 
   copyBtn.addEventListener('click', async () => {
     const email = copyBtn.getAttribute('data-email');
@@ -206,6 +211,63 @@ function initCopyEmail() {
       document.body.removeChild(tempInput);
       showToast('Email copied to clipboard!');
     }
+  });
+}
+
+/**
+ * One-Click A4 PDF CV Generator with Print Fallback
+ */
+function initCvDownload() {
+  const downloadButtons = document.querySelectorAll('[data-download-cv]');
+  const cvElement = document.getElementById('printable-cv');
+
+  if (!downloadButtons.length || !cvElement) return;
+
+  const setButtonsBusy = (isBusy) => {
+    downloadButtons.forEach((btn) => {
+      btn.disabled = isBusy;
+    });
+  };
+
+  const handleDownload = async () => {
+    if (typeof html2pdf === 'undefined') {
+      window.print();
+      return;
+    }
+
+    setButtonsBusy(true);
+    showToast('Generating A4 PDF CV...');
+
+    const options = {
+      margin: [10, 10, 10, 10],
+      filename: 'Md_Sayadul_Islam_CV.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        scrollY: 0,
+      },
+      jsPDF: {
+        unit: 'mm',
+        format: 'a4',
+        orientation: 'portrait',
+      },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
+    };
+
+    try {
+      await html2pdf().set(options).from(cvElement).save();
+      showToast('CV downloaded as Md_Sayadul_Islam_CV.pdf');
+    } catch {
+      window.print();
+    } finally {
+      setButtonsBusy(false);
+    }
+  };
+
+  downloadButtons.forEach((btn) => {
+    btn.addEventListener('click', handleDownload);
   });
 }
 

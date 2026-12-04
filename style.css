@@ -190,6 +190,33 @@ code,
   gap: 0.75rem;
 }
 
+.btn-nav-cv {
+  height: 40px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn-nav-cv:hover {
+  background-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-nav-cv:disabled,
+.download-cv-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .theme-toggle {
   width: 40px;
   height: 40px;
@@ -985,5 +1012,172 @@ code,
 
   .section {
     padding-block: 4rem;
+  }
+}
+
+/* ==========================================================================
+   Standard A4 Printable CV Template (Hidden on Screen, Crisp White)
+   ========================================================================== */
+.cv-offscreen-host {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 210mm;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #ffffff;
+}
+
+.cv-document {
+  width: 100%;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-size: 10pt;
+  line-height: 1.45;
+  padding: 4mm 6mm;
+}
+
+.cv-header {
+  border-bottom: 2px solid #059669;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.cv-name {
+  font-size: 20pt;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 3px;
+}
+
+.cv-role {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #059669;
+  margin-bottom: 7px;
+}
+
+.cv-contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 8.8pt;
+  color: #374151;
+}
+
+.cv-contact-bar i {
+  color: #059669;
+  margin-right: 3px;
+}
+
+.cv-contact-bar a,
+.cv-links a {
+  color: #059669;
+  text-decoration: underline;
+}
+
+.cv-section {
+  margin-bottom: 11px;
+  page-break-inside: avoid;
+}
+
+.cv-section-title {
+  font-size: 11pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #059669;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 3px;
+  margin-bottom: 7px;
+}
+
+.cv-summary {
+  color: #1f2937;
+  font-size: 9.6pt;
+}
+
+.cv-entry {
+  margin-bottom: 7px;
+  page-break-inside: avoid;
+}
+
+.cv-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 9.8pt;
+  color: #111827;
+}
+
+.cv-date {
+  font-size: 8.8pt;
+  color: #4b5563;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.cv-links {
+  font-size: 8.8pt;
+  white-space: nowrap;
+}
+
+.cv-entry-sub {
+  font-size: 9.2pt;
+  color: #374151;
+}
+
+.cv-entry-desc {
+  font-size: 9.2pt;
+  color: #374151;
+  margin-top: 2px;
+}
+
+.cv-skills-list p {
+  font-size: 9.4pt;
+  color: #1f2937;
+  margin-bottom: 3px;
+}
+
+.cv-bullets {
+  list-style: disc;
+  padding-left: 16px;
+}
+
+.cv-bullets li {
+  font-size: 9.2pt;
+  color: #1f2937;
+  margin-bottom: 3px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  body > *:not(.cv-offscreen-host) {
+    display: none !important;
+  }
+
+  .cv-offscreen-host {
+    position: static !important;
+    left: auto !important;
+    width: 100% !important;
+    z-index: auto !important;
+    pointer-events: auto !important;
+  }
+
+  .cv-document {
+    padding: 0 !important;
   }
 }
