@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Md Sayadul Islam — CSE Student & Full-Stack, Mobile & Embedded Systems Developer at BAUST. Portfolio showcasing web platforms, Flutter apps, and Arduino robotics." />
+  <meta name="author" content="Md Sayadul Islam" />
+  <title>Md Sayadul Islam | Full-Stack, Mobile &amp; Embedded Developer</title>
+
+  <!-- Prevent theme flash before CSS loads -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Md Sayadul Islam Home">
+        <span class="code-bracket">&lt;</span>sayadul<span class="code-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark or light mode"
+          title="Toggle Dark/Light Mode"
+        >
+          <i class="fa-solid fa-sun" id="theme-icon" aria-hidden="true"></i>
+        </button>
+
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono">CSE Undergraduate @ BAUST</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="accent-text">Md Sayadul Islam</span>
+          </h1>
+
+          <p class="hero-tagline">
+            CSE Student &amp; Full-Stack, Mobile &amp; Embedded Systems Developer
+          </p>
+
+          <p class="hero-bio">
+            Undergraduate Computer Science &amp; Engineering student at Bangladesh Army University of Science and Technology (BAUST). Passionate about building scalable web platforms, cross-platform mobile apps, and Arduino-based robotics systems.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              View My Work
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+              Contact Me
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <a
+              href="https://github.com/mdsayadulislam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub Profile"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="mailto:mdsayadulislamsayad2626@gmail.com"
+              class="social-link"
+              aria-label="Send Email"
+            >
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper reveal">
+          <div class="profile-frame">
+            <img
+              src="profile.jpg"
+              alt="Md Sayadul Islam"
+              class="profile-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="profile-fallback" aria-hidden="true">
+              <i class="fa-solid fa-user-astronaut"></i>
+              <span class="mono">profile.jpg</span>
+            </div>
+          </div>
+          <div class="hero-floating-tag mono">
+            <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            <span>Web • Mobile • Robotics</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">01. About &amp; Education</span>
+          <h2 class="section-title">Background &amp; Academic Journey</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card card reveal">
+            <div class="card-icon">
+              <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+            </div>
+            <h3>Who I Am</h3>
+            <p class="about-text">
+              3rd-year CSE student at BAUST (19th Batch), based in Saidpur Cantonment, Nilphamari, Bangladesh. Active hackathon participant with <strong>Team Loading_211</strong> and Executive Member of the BAUST Computer Club.
+            </p>
+            <div class="about-meta">
+              <div class="meta-item">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Saidpur Cantonment, Nilphamari, BD</span>
+              </div>
+              <div class="meta-item">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <span>Team Loading_211 • BAUST Computer Club</span>
+              </div>
+              <div class="meta-item">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>B.Sc. in CSE (19th Batch)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-wrapper reveal">
+            <h3 class="timeline-heading">
+              <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+              Education Timeline
+            </h3>
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-content card">
+                  <span class="timeline-date mono">Expected Graduation: Jan 2028</span>
+                  <h4>B.Sc. in Computer Science &amp; Engineering</h4>
+                  <p class="timeline-org">Bangladesh Army University of Science and Technology (BAUST), Saidpur Cantonment</p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-content card">
+                  <span class="timeline-date mono">2023 • GPA: 4.58</span>
+                  <h4>Higher Secondary Certificate (HSC)</h4>
+                  <p class="timeline-org">Cambrian College, Gulshan, Dhaka</p>
+                </div>
+              </article>
+
+              <article class="timeline-item">
+                <span class="timeline-marker" aria-hidden="true"></span>
+                <div class="timeline-content card">
+                  <span class="timeline-date mono">2021 • GPA: 4.56</span>
+                  <h4>Secondary School Certificate (SSC)</h4>
+                  <p class="timeline-org">Bogabid High School, Jamalpur</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">02. Technical Skills</span>
+          <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card card reveal">
+            <div class="skill-card-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-code" aria-hidden="true"></i>
+              </div>
+              <h3>Languages</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tech-badge mono">C</span>
+              <span class="tech-badge mono">C++</span>
+              <span class="tech-badge mono">Java</span>
+              <span class="tech-badge mono">JavaScript</span>
+              <span class="tech-badge mono">TypeScript</span>
+              <span class="tech-badge mono">Dart</span>
+              <span class="tech-badge mono">8086 Assembly</span>
+            </div>
+          </article>
+
+          <article class="skill-card card reveal">
+            <div class="skill-card-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              </div>
+              <h3>Web &amp; Mobile</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tech-badge mono">React 19</span>
+              <span class="tech-badge mono">Tailwind CSS</span>
+              <span class="tech-badge mono">Node.js</span>
+              <span class="tech-badge mono">Express</span>
+              <span class="tech-badge mono">Flutter</span>
+              <span class="tech-badge mono">Supabase</span>
+              <span class="tech-badge mono">PostgreSQL</span>
+            </div>
+          </article>
+
+          <article class="skill-card card reveal">
+            <div class="skill-card-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-robot" aria-hidden="true"></i>
+              </div>
+              <h3>Embedded &amp; Robotics</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tech-badge mono">Arduino Uno</span>
+              <span class="tech-badge mono">Ultrasonic (HC-SR04)</span>
+              <span class="tech-badge mono">IR Sensors</span>
+              <span class="tech-badge mono">Servo Motors</span>
+              <span class="tech-badge mono">Motor Driver Shields</span>
+              <span class="tech-badge mono">I2C LCD</span>
+            </div>
+          </article>
+
+          <article class="skill-card card reveal">
+            <div class="skill-card-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+              </div>
+              <h3>Tools &amp; Workflow</h3>
+            </div>
+            <div class="tag-list">
+              <span class="tech-badge mono">Git</span>
+              <span class="tech-badge mono">GitHub</span>
+              <span class="tech-badge mono">VS Code</span>
+              <span class="tech-badge mono">EMU8086</span>
+              <span class="tech-badge mono">Kanban Boards</span>
+              <span class="tech-badge mono">MS Office</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">03. Featured Projects</span>
+          <h2 class="section-title">Selected Engineering Work</h2>
+        </div>
+
+        <div class="filter-controls reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter-btn" data-filter="web-app" aria-pressed="false">
+            Web &amp; App
+          </button>
+          <button type="button" class="filter-btn" data-filter="hardware-robotics" aria-pressed="false">
+            Hardware &amp; Robotics
+          </button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="project-card card reveal" data-category="web-app">
+            <div class="project-top">
+              <span class="project-category mono">Web &amp; App</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View BAUST Student Complaint & Grievance Management System on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">BAUST Student Complaint &amp; Grievance Management System</h3>
+            <p class="project-desc">
+              Bilingual (English/Bengali) grievance platform with role-based dashboards, inter-department routing, anonymous whistleblower reporting, and an Emergency SOS toggle.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">React 19</span>
+              <span class="tech-badge mono">TypeScript</span>
+              <span class="tech-badge mono">Tailwind CSS</span>
+              <span class="tech-badge mono">Node.js</span>
+              <span class="tech-badge mono">Express</span>
+              <span class="tech-badge mono">Supabase PostgreSQL</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card card reveal" data-category="web-app">
+            <div class="project-top">
+              <span class="project-category mono">Web &amp; App</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View NeighborCart on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">NeighborCart</h3>
+            <p class="project-desc">
+              Localized mobile app for community bulk grocery purchasing in Bangladesh featuring BDT pricing and pool-joining workflows.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">Flutter</span>
+              <span class="tech-badge mono">Dart</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card card reveal" data-category="web-app">
+            <div class="project-top">
+              <span class="project-category mono">Web &amp; App</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View riskintel-upay on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">riskintel-upay</h3>
+            <p class="project-desc">
+              Real-time fraud detection solution built during the 8-hour hackathon at AI Dev Fest 2026 with Team Loading_211.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">AI / Fraud Detection</span>
+              <span class="tech-badge mono">Web Stack</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card card reveal" data-category="hardware-robotics">
+            <div class="project-top">
+              <span class="project-category mono">Hardware &amp; Robotics</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View ScamSentinel Security System on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">ScamSentinel Security System</h3>
+            <p class="project-desc">
+              Ultrasonic intruder detection and alert system engineered with an HC-SR04 sensor, SG90 servo motor, active buzzer, and LEDs.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">Arduino Uno</span>
+              <span class="tech-badge mono">C++</span>
+              <span class="tech-badge mono">Sensors</span>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card card reveal" data-category="hardware-robotics">
+            <div class="project-top">
+              <span class="project-category mono">Hardware &amp; Robotics</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View 4-Wheel IR Line-Following Robot on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">4-Wheel IR Line-Following Robot</h3>
+            <p class="project-desc">
+              Autonomous robotic vehicle capable of path tracking using infrared sensor arrays and motor driver shields.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">Arduino</span>
+              <span class="tech-badge mono">IR Sensors</span>
+              <span class="tech-badge mono">Robotics</span>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card card reveal" data-category="web-app">
+            <div class="project-top">
+              <span class="project-category mono">Web &amp; App</span>
+              <a
+                href="https://github.com/mdsayadulislam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-github"
+                aria-label="View BAUST Community Center Facility Management System on GitHub"
+                title="View on GitHub"
+              >
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+            <h3 class="project-title">BAUST Community Center Facility Management System</h3>
+            <p class="project-desc">
+              Database design and facility management software built to streamline event scheduling and resource allocation.
+            </p>
+            <div class="tag-list">
+              <span class="tech-badge mono">Database Design</span>
+              <span class="tech-badge mono">SQL</span>
+              <span class="tech-badge mono">C++</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathons, Leadership & Experience Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">04. Experience &amp; Leadership</span>
+          <h2 class="section-title">Hackathons, Roles &amp; Initiatives</h2>
+        </div>
+
+        <div class="experience-grid">
+          <article class="exp-card card reveal">
+            <div class="exp-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              </div>
+              <span class="exp-date mono">Oct 2026</span>
+            </div>
+            <h3>AI Dev Fest 2026</h3>
+            <p>
+              8-hour hackathon at Daffodil International University with Team Loading_211 (built <code>riskintel-upay</code>).
+            </p>
+          </article>
+
+          <article class="exp-card card reveal">
+            <div class="exp-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+              </div>
+              <span class="exp-date mono">Sep 2026</span>
+            </div>
+            <h3>BAUST CSE Fest 1.0</h3>
+            <p>
+              8-hour Hackathon (Smart Home Service Automation web app) &amp; UI/UX Challenge (designed civic guide interface <em>"কোথায় যাব?"</em>) with Team Loading_211.
+            </p>
+          </article>
+
+          <article class="exp-card card reveal">
+            <div class="exp-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+              </div>
+              <span class="exp-date mono">2024 – Present</span>
+            </div>
+            <h3>Executive Member — BAUST Computer Club</h3>
+            <p>
+              Organizing workshops, tech fests, and student developer initiatives.
+            </p>
+          </article>
+
+          <article class="exp-card card reveal">
+            <div class="exp-header">
+              <div class="card-icon">
+                <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+              </div>
+              <span class="exp-date mono">2024</span>
+            </div>
+            <h3>Financial Associate &amp; Private Tutor</h3>
+            <p>
+              Policy performance reporting at Sonali Life Insurance Co. Ltd. (Dhaka) and tutoring Mathematics &amp; Computer Fundamentals (Saidpur).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag mono">05. Get In Touch</span>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="section-subtitle">
+            Open to software engineering internships, hackathon collaborations, and embedded systems projects.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card card reveal">
+            <div class="contact-card-top">
+              <div class="card-icon">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>Email</h3>
+                <a href="mailto:mdsayadulislamsayad2626@gmail.com" class="contact-value mono">
+                  mdsayadulislamsayad2626@gmail.com
+                </a>
+              </div>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:mdsayadulislamsayad2626@gmail.com" class="btn btn-primary btn-sm">
+                <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                Send Email
+              </a>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                id="copy-email-btn"
+                data-email="mdsayadulislamsayad2626@gmail.com"
+              >
+                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <a
+            href="https://github.com/mdsayadulislam"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card contact-card-link card reveal"
+          >
+            <div class="contact-card-top">
+              <div class="card-icon">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+              </div>
+              <div>
+                <h3>GitHub</h3>
+                <span class="contact-value mono">github.com/mdsayadulislam</span>
+              </div>
+            </div>
+            <div class="contact-link-hint mono">
+              <span>Explore repositories</span>
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p class="footer-copy">
+        &copy; <span id="current-year"></span> Md Sayadul Islam. Built with HTML5, CSS3 &amp; Vanilla JS.
+      </p>
+      <div class="footer-links">
+        <a href="https://github.com/mdsayadulislam" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+        <a href="mailto:mdsayadulislamsayad2626@gmail.com" aria-label="Email">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
