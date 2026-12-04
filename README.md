@@ -2,6 +2,8 @@
 
 A modern, responsive personal developer portfolio built with pure **HTML5, CSS3, and Vanilla JavaScript** (no external frameworks).
 
+**Live Demo:** https://portfolio-puce-rho-41.vercel.app/
+
 ## Features
 
 - **Dark / Light Mode Toggle:** Defaults to a sleek dark theme (`#0b1116` background, `#16202a` card surface, `#10b981` emerald accent) with preference persisted in `localStorage`.
