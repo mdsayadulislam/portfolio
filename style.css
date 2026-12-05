@@ -661,6 +661,29 @@ code,
   font-size: 1.15rem;
 }
 
+.skill-card-wide {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.skill-card-wide .skill-card-header {
+  margin-bottom: 1rem;
+}
+
+.skill-card-subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.skill-profile-link {
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    Projects Section & Filter
    ========================================================================== */
