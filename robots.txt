@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-puce-rho-41.vercel.app/sitemap.xml
+Sitemap: https://sayadulislam.me/sitemap.xml

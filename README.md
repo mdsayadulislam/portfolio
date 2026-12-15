@@ -2,7 +2,7 @@
 
 A modern, responsive personal developer portfolio built with pure **HTML5, CSS3, and Vanilla JavaScript** (no external frameworks).
 
-**Live Demo:** https://portfolio-puce-rho-41.vercel.app/
+**Live Demo:** https://sayadulislam.me/
 
 ## Features
 
