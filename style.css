@@ -871,6 +871,14 @@ main > section.hero[data-view].is-active {
   font-size: 1.12rem;
   font-weight: 700;
   line-height: 1.35;
+  margin-bottom: 0.45rem;
+}
+
+.project-subtitle {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.4;
   margin-bottom: 0.65rem;
 }
 
