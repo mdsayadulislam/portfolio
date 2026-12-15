@@ -340,32 +340,85 @@ function initGalleryLightbox() {
 function initContactForm() {
   const form = document.getElementById('contact-form');
   const submitBtn = document.getElementById('contact-submit-btn');
+  const statusEl = document.getElementById('contact-form-status');
 
   if (!form || !submitBtn) return;
 
   const defaultBtnHtml = submitBtn.innerHTML;
+  const fallbackEmail = 'mdsayadulislamsayad2626@gmail.com';
+
+  const setStatus = (type, html) => {
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.className = `form-status form-status--${type}`;
+    statusEl.innerHTML = html;
+  };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    const botcheck = form.querySelector('input[name="botcheck"]');
+    if (botcheck && botcheck.checked) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const subject = String(formData.get('subject') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    if (!name || !email || !message) {
+      setStatus(
+        'error',
+        '<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Please fill in your name, email, and message.</span>'
+      );
+      return;
+    }
+
+    if (statusEl) {
+      statusEl.hidden = true;
+      statusEl.textContent = '';
+    }
 
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>';
 
     try {
-      const formData = new FormData(form);
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: 'a2314124-1bb4-403f-a770-04a33629aad2',
+          from_name: 'Portfolio Contact Form',
+          name,
+          email,
+          subject,
+          message,
+        }),
       });
       const result = await response.json();
 
       if (response.ok && result.success) {
-        showToast('Message sent successfully! I will reply soon.');
+        setStatus(
+          'success',
+          '<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Message sent successfully! I\'ll get back to you soon.</span>'
+        );
+        showToast("Message sent successfully! I'll get back to you soon.");
         form.reset();
       } else {
+        setStatus(
+          'error',
+          `<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Failed to send message. Please email me directly at <a href="mailto:${fallbackEmail}">${fallbackEmail}</a>.</span>`
+        );
         showToast(result.message || 'Failed to send message. Please try again.');
       }
     } catch {
+      setStatus(
+        'error',
+        `<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span>Network error while sending your message. Please email me directly at <a href="mailto:${fallbackEmail}">${fallbackEmail}</a>.</span>`
+      );
       showToast('Network error. Please email me directly instead.');
     } finally {
       submitBtn.disabled = false;

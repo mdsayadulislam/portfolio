@@ -1065,6 +1065,44 @@ code,
   cursor: wait;
 }
 
+.form-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+}
+
+.form-status[hidden] {
+  display: none;
+}
+
+.form-status i {
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.form-status--success {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #10b981;
+}
+
+.form-status--error {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+}
+
+.form-status--error a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .contact-card-top {
   display: flex;
   align-items: center;
