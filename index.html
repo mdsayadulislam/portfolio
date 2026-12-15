@@ -74,20 +74,9 @@
   <!-- Sticky Glassmorphic Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#hero" class="nav-logo" aria-label="Md Sayadul Islam Home">
+      <a href="#hero" class="nav-logo" data-section-target="home" aria-label="Md Sayadul Islam Home">
         <span class="code-bracket">&lt;</span>sayadul<span class="code-bracket">/&gt;</span>
       </a>
-
-      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
-        <ul class="nav-list">
-          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-          <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-        </ul>
-      </nav>
 
       <div class="nav-actions">
         <button
@@ -125,11 +114,28 @@
         </button>
       </div>
     </div>
+
+    <div class="nav-backdrop" id="nav-backdrop" hidden></div>
+
+    <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation" aria-hidden="true">
+      <div class="nav-menu-header">
+        <span class="mono nav-menu-label">// navigation</span>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#hero" class="nav-link active" data-section="home"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Home</span></a></li>
+        <li><a href="#about" class="nav-link" data-section="about"><i class="fa-solid fa-user" aria-hidden="true"></i><span>About</span></a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills"><i class="fa-solid fa-microchip" aria-hidden="true"></i><span>Skills</span></a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Projects</span></a></li>
+        <li><a href="#experience" class="nav-link" data-section="experience"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Experience</span></a></li>
+        <li><a href="#gallery" class="nav-link" data-section="gallery"><i class="fa-solid fa-images" aria-hidden="true"></i><span>Gallery</span></a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact"><i class="fa-regular fa-paper-plane" aria-hidden="true"></i><span>Contact</span></a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
     <!-- Hero Section -->
-    <section class="hero section" id="hero">
+    <section class="hero section is-active" id="hero" data-view="home">
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <div class="hero-badge">
@@ -150,18 +156,14 @@
           </p>
 
           <div class="hero-ctas">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#projects" class="btn btn-primary" data-section-target="projects">
               <i class="fa-solid fa-code" aria-hidden="true"></i>
               View My Work
             </a>
-            <a href="#contact" class="btn btn-secondary">
+            <a href="#contact" class="btn btn-secondary" data-section-target="contact">
               <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
               Contact Me
             </a>
-            <button type="button" class="btn btn-secondary download-cv-btn" data-download-cv>
-              <i class="fa-solid fa-file-download" aria-hidden="true"></i>
-              <span>Download CV</span>
-            </button>
           </div>
 
           <div class="hero-socials">
@@ -229,8 +231,12 @@
     </section>
 
     <!-- About & Education Section -->
-    <section class="section" id="about">
+    <section class="section" id="about" data-view="about" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">01. About &amp; Education</span>
           <h2 class="section-title">Background &amp; Academic Journey</h2>
@@ -300,8 +306,12 @@
     </section>
 
     <!-- Technical Skills Section -->
-    <section class="section" id="skills">
+    <section class="section" id="skills" data-view="skills" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">02. Technical Skills</span>
           <h2 class="section-title">Tech Stack &amp; Capabilities</h2>
@@ -412,8 +422,12 @@
     </section>
 
     <!-- Featured Projects Section -->
-    <section class="section" id="projects">
+    <section class="section" id="projects" data-view="projects" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">03. Featured Projects</span>
           <h2 class="section-title">Selected Engineering Work</h2>
@@ -617,8 +631,12 @@
     </section>
 
     <!-- Hackathons, Leadership & Experience Section -->
-    <section class="section" id="experience">
+    <section class="section" id="experience" data-view="experience" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">04. Experience &amp; Leadership</span>
           <h2 class="section-title">Hackathons, Roles &amp; Initiatives</h2>
@@ -707,8 +725,12 @@
     </section>
 
     <!-- Certificates & Gallery Section -->
-    <section class="section" id="gallery">
+    <section class="section" id="gallery" data-view="gallery" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">05. Certificates &amp; Gallery</span>
           <h2 class="section-title">Certificates &amp; Achievements</h2>
@@ -800,8 +822,12 @@
     </section>
 
     <!-- Contact Section -->
-    <section class="section" id="contact">
+    <section class="section" id="contact" data-view="contact" hidden>
       <div class="container">
+        <button type="button" class="btn-back-home" data-section-target="home">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span>Back to Home</span>
+        </button>
         <div class="section-header reveal">
           <span class="section-tag mono">06. Get In Touch</span>
           <h2 class="section-title">Let's Connect</h2>
